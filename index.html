@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dico DMS — Support</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --ink: #1d2024;
+    --ink-soft: #5a5f68;
+    --accent: #3b6e5c;
+    --muted: #8b93a0;
+    --hairline: #e8e5de;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 600px;
+    padding: 80px 32px 100px;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 48px;
+  }
+
+  .brand-logo {
+    height: 56px;
+    width: 56px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .brand-name {
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+
+  .eyebrow {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+
+  h1 {
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 600;
+    margin: 0 0 18px;
+    color: var(--ink);
+  }
+
+  p.lede {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    margin: 0 0 40px;
+    max-width: 44ch;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--hairline);
+    margin: 0 0 30px;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .contact-label {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  a.contact-value {
+    font-size: 15px;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 1px;
+    transition: opacity 0.15s ease;
+    cursor: pointer;
+  }
+  a.contact-value:hover { opacity: 0.6; }
+
+  .response-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 26px 0 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 480px) {
+    .page { padding: 56px 22px 80px; }
+    h1 { font-size: 26px; }
+  }
+</style>
+<script>
+  function handleEmailClick(event) {
+    event.preventDefault();
+    var email = 'tarapong.mlvt@gmail.com';
+    var subject = encodeURIComponent('Support Request: Dico DMS');
+
+    var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+
+    if (isMobile) {
+      window.location.href = 'mailto:' + email + '?subject=' + subject;
+    } else {
+      var gmailWebUrl = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + email + '&su=' + subject;
+      window.open(gmailWebUrl, '_blank');
+    }
+  }
+</script>
+</head>
+<body>
+
+  <div class="page">
+    <div class="brand-row">
+      <img class="brand-logo" src="DicoDMS.png" alt="Dico DMS">
+      <div class="brand-name">Dico DMS</div>
+    </div>
+
+    <p class="eyebrow">Support</p>
+    <h1>How can we help?</h1>
+    <p class="lede">
+      Dico DMS helps you manage and organize your documents on the go.
+      If something isn't working the way it should, or you have a question
+      about the app, reach out below and we'll get back to you.
+    </p>
+
+    <hr class="divider">
+
+    <div class="contact-row">
+      <span class="contact-label">Email</span>
+      <a class="contact-value" onclick="handleEmailClick(event)" href="mailto:tarapong.mlvt@gmail.com">tarapong.mlvt@gmail.com</a>
+    </div>
+
+    <p class="response-note">
+      We will respond as soon as possible.
+    </p>
+
+  </div>
+
+</body>
+</html>
